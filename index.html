@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart Animal Game</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      background-color: #f0f8ff;
+    }
+    img {
+      width: 200px;
+      height: 200px;
+      border-radius: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>🤖 Smart Animal Guess Game</h1>
+  <h2>Can you help the robot learn?</h2>
+
+  <img id="animalImage" src="" alt="animal">
+
+  <div>
+    <button onclick="checkAnswer('dog')">🐶 Dog</button>
+    <button onclick="checkAnswer('cat')">🐱 Cat</button>
+    <button onclick="checkAnswer('elephant')">🐘 Elephant</button>
+  </div>
+
+  <h3 id="message"></h3>
+  <h3>Score: <span id="score">0</span></h3>
+
+<script>
+  const animals = [
+    { name: "dog", img: "dog.jpg"},
+    { name: "cat", img: "cat.jpg"},
+    { name: "elephant", img: "ele.jpg"}
+  ];
+
+  let score = 0;
+  let currentAnimal;
+
+  function loadAnimal() {
+    const random = Math.floor(Math.random() * animals.length);
+    currentAnimal = animals[random];
+    document.getElementById("animalImage").src = currentAnimal.img;
+    document.getElementById("message").innerText = "";
+  }
+
+  function checkAnswer(answer) {
+    if (answer === currentAnimal.name) {
+      document.getElementById("message").innerText =
+        "✅ Correct! Robot learned!";
+      score++;
+    } else {
+      document.getElementById("message").innerText =
+        "❌ Oops! Try again!";
+    }
+    document.getElementById("score").innerText = score;
+    setTimeout(loadAnimal, 1000);
+  }
+
+  loadAnimal();
+</script>
+
+</body>
+</html>
